@@ -1,0 +1,13 @@
+# Apache: every request under this folder goes to seomatch-api.php.
+# Needs mod_rewrite and "AllowOverride FileInfo" (most shared hosting has both).
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # The handler and other PHP files are loaded by seomatch-api.php, never requested directly.
+    RewriteCond %{REQUEST_URI} !/seomatch-api\.php(/|$)
+    RewriteRule ^ seomatch-api.php [L,QSA]
+</IfModule>
+
+# Let SeoMatch's article HTML and images through: raise these if your PHP limits are lower.
+# php_value post_max_size 20M

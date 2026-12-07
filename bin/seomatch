@@ -1,0 +1,27 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// SeoMatch SDK for PHP: "php bin/seomatch key" prints a new random API key to enter in the SeoMatch panel.
+
+$argv = $_SERVER['argv'] ?? [];
+$command = is_array($argv) && is_string($argv[1] ?? null) ? $argv[1] : 'help';
+
+if ($command === 'key') {
+    $bytes = random_bytes(16);
+    $bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
+    $bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80);
+    echo vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($bytes), 4)), PHP_EOL;
+    exit(0);
+}
+
+fwrite($command === 'help' || $command === '--help' ? STDOUT : STDERR, <<<'TEXT'
+SeoMatch SDK for PHP
+
+Usage:
+  seomatch key    Print a new random API key (a GUID). Enter the same key in the
+                  SeoMatch panel and in your ServerOptions.
+
+TEXT);
+exit($command === 'help' || $command === '--help' ? 0 : 1);

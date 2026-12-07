@@ -1,0 +1,14 @@
+# Add to config/services.yaml and put SEOMATCH_API_KEY in .env.local.
+# If a firewall or CSRF protection covers /seomatch, let these requests through: SeoMatch authenticates with its
+# own X-Api-Key header.
+
+services:
+    Kemavo\SeoMatch\ServerOptions:
+        arguments:
+            $apiKey: '%env(SEOMATCH_API_KEY)%'
+            $logger: '@logger'
+
+    Kemavo\SeoMatch\Server:
+        arguments:
+            $options: '@Kemavo\SeoMatch\ServerOptions'
+            $handler: '@App\SeoMatch\ArticleHandler'
